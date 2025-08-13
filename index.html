@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Slideshow – AI Literacy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    :root{
+      --blue:#1f2a52;
+      --teal:#00bec7;
+      --light:#d2f0f0;
+      --grey:#abb5bf;
+      --darker:#2e4d6b;
+      --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:'Inter',sans-serif;
+      background-color:var(--white);
+      display:flex;justify-content:center;align-items:center;
+      min-height:100vh;margin:0;overflow:hidden;color:var(--blue);
+    }
+    .slideshow-container{position:relative;max-width:100vw;width:100%;display:flex;justify-content:center;align-items:center;padding:20px}
+    .mySlides{
+      position:relative;display:none;background-color:var(--white);border-radius:16px;box-shadow:0 10px 20px rgba(0,0,0,.08);
+      width:100%;max-width:1000px;height:600px;overflow:hidden;
+      display:flex;flex-direction:row;align-items:center;justify-content:center;
+    }
+    .slide-content-wrapper{display:flex;flex-direction:row;justify-content:space-between;align-items:flex-start;height:100%;width:100%;padding:30px}
+    .slide-left-panel{
+      flex:0 0 350px;height:100%;display:flex;justify-content:center;align-items:center;
+      border-radius:12px;overflow:hidden;background-color:var(--white);border:1px solid #e9eef3;
+    }
+    .slide-left-panel img{width:100%;height:100%;object-fit:cover}
+    .slide-right-panel{position:relative;flex:1;padding-left:40px;display:flex;flex-direction:column;align-items:flex-start;height:100%}
+    .slide-right-panel h1,.slide-right-panel h2{color:var(--blue)}
+    .slide-right-panel h2{font-size:1.5rem;font-weight:600;margin:0 0 10px}
+    .slide-right-panel h1{font-size:2.2rem;font-weight:700;margin:0 0 16px}
+    .slide-right-panel p{font-size:1rem;line-height:1.6;color:var(--darker);margin:0 0 14px}
+    .scrollbox{max-height:calc(100% - 150px);overflow-y:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--grey) var(--light)}
+    .scrollbox::-webkit-scrollbar{width:8px}
+    .scrollbox::-webkit-scrollbar-track{background:var(--light);border-radius:10px}
+    .scrollbox::-webkit-scrollbar-thumb{background:var(--grey);border-radius:10px;border:2px solid var(--light)}
+    /* Arrow INSIDE the container */
+    .next{
+      cursor:pointer;position:absolute;bottom:16px;right:16px;width:56px;height:56px;color:#fff;font-weight:800;font-size:24px;
+      transition:.2s ease;border-radius:50%;user-select:none;background-color:var(--teal);
+      display:flex;justify-content:center;align-items:center;box-shadow:0 5px 15px rgba(0,0,0,.18);text-decoration:none;
+    }
+    .next:hover{background-color:var(--blue);transform:scale(1.04)}
+    .dots-container{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);display:flex;gap:12px}
+    .dot{
+      cursor:pointer;height:28px;width:28px;background-color:var(--grey);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--darker);
+      transition:all .2s ease;box-shadow:0 2px 5px rgba(0,0,0,.08);
+    }
+    .dot.active{background-color:var(--blue);color:#fff}
+    .fade{animation:fade 1.2s}
+    @keyframes fade{from{opacity:.4} to{opacity:1}}
+    @media (max-width:768px){
+      .mySlides{flex-direction:column;height:auto;min-height:80vh}
+      .slide-content-wrapper{flex-direction:column;padding:20px;height:auto}
+      .slide-left-panel{flex:none;width:100%;height:250px;margin-bottom:18px}
+      .slide-right-panel{padding-left:0;width:100%;height:auto}
+      .slide-right-panel h1{font-size:1.8rem}
+      .slide-right-panel h2{font-size:1.1rem}
+      .scrollbox{max-height:300px}
+      .dots-container{bottom:40px}
+    }
+  </style>
+</head>
+<body>
+<div class="slideshow-container">
+
+  <!-- Slide 1: It's a machine -->
+  <div class="mySlides fade">
+    <div class="slide-content-wrapper">
+      <div class="slide-left-panel"><img src="" alt="" /></div>
+      <div class="slide-right-panel">
+        <h2>Step 1</h2>
+        <h1>It's a machine</h1>
+        <p>AI is a tool, not a human, and operates based on algorithms and data, not consciousness or empathetic understanding. AI models are reflections of their training data.</p>
+        <p>Unlike human intelligence, which involves subjective experience, intuition, and a deep comprehension of context and nuance, AI processes information mathematically and statistically. It excels at recognising patterns, making predictions, or generating content based on the correlations it has “learned” from vast datasets, but it does not “think” or “feel” in any human sense.</p>
+        <a class="next" onclick="plusSlides(1)" aria-label="Next slide">&#10095;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Prompt Engineering -->
+  <div class="mySlides fade">
+    <div class="slide-content-wrapper">
+      <div class="slide-left-panel"><img src="" alt="" /></div>
+      <div class="slide-right-panel">
+        <h2>Step 2</h2>
+        <h1>Prompt Engineering</h1>
+        <div class="scrollbox" role="region" aria-label="Prompt engineering explanation">
+          <p>Unlike traditional software, where you click buttons or fill out forms, interacting with generative AI demands a different kind of thinking – one akin to <strong>teaching</strong> rather than merely operating. It requires users to break down their desired outcome into clear, explicit steps, anticipating the AI’s processing logic.</p>
+          <p>This involves more than just asking a question; it means guiding the AI through the task, providing context, defining constraints, specifying desired formats, and offering examples.</p>
+          <p>It’s about providing the AI with a logical roadmap, anticipating potential misunderstandings, and refining our instructions iteratively. This might mean starting with a broad request, then progressively narrowing the focus, adding specific details, adjusting tone, or asking the AI to adopt a particular persona.</p>
+        </div>
+        <a class="next" onclick="plusSlides(1)" aria-label="Next slide">&#10095;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Effective use -->
+  <div class="mySlides fade">
+    <div class="slide-content-wrapper">
+      <div class="slide-left-panel"><img src="" alt="" /></div>
+      <div class="slide-right-panel">
+        <h2>Step 3</h2>
+        <h1>Effective use</h1>
+        <p>AI systems can significantly enhance various work activities by automating repetitive tasks, processing vast amounts of data at speeds impossible for humans, and generating insights or content that accelerate decision-making and creative processes.</p>
+        <p>For instance, AI can summarise lengthy documents, draft initial versions of emails or reports, analyse complex datasets to identify trends, or even brainstorm novel ideas, freeing up human professionals to focus on higher-level strategic thinking, critical analysis, and interpersonal collaboration. Understanding its effective use is all part of AI Literacy.</p>
+        <a class="next" onclick="plusSlides(1)" aria-label="Next slide">&#10095;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Consistency Challenges -->
+  <div class="mySlides fade">
+    <div class="slide-content-wrapper">
+      <div class="slide-left-panel"><img src="" alt="" /></div>
+      <div class="slide-right-panel">
+        <h2>Step 4</h2>
+        <h1>Consistency Challenges</h1>
+        <p>Generative AI often struggles to be consistent. Because it works by predicting the next most likely word, you might get different answers or styles even with the same prompt. This makes it hard for AI to keep a steady tone, exact facts, or a clear story over time. This variety comes from how its vast training data works.</p>
+        <p>For users, this means you can’t always expect the same result, and human checking is always needed to ensure the output stays consistent.</p>
+        <a class="next" onclick="plusSlides(1)" aria-label="Next slide">&#10095;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="dots-container" role="tablist" aria-label="Slide selectors">
+    <span class="dot" onclick="currentSlide(1)" role="tab" aria-selected="true">1</span>
+    <span class="dot" onclick="currentSlide(2)" role="tab" aria-selected="false">2</span>
+    <span class="dot" onclick="currentSlide(3)" role="tab" aria-selected="false">3</span>
+    <span class="dot" onclick="currentSlide(4)" role="tab" aria-selected="false">4</span>
+  </div>
+</div>
+
+<script>
+  let slideIndex = 1;
+  document.addEventListener('DOMContentLoaded', () => {
+    // Auto-assign the left image src/alt from the H1 text (e.g., "It's a machine" -> "It's a machine.png")
+    document.querySelectorAll('.mySlides').forEach(slide => {
+      const titleEl = slide.querySelector('.slide-right-panel h1');
+      const imgEl = slide.querySelector('.slide-left-panel img');
+      if (titleEl && imgEl) {
+        const title = titleEl.textContent.trim();
+        imgEl.src = `${title}.png`;
+        imgEl.alt = title;
+      }
+    });
+    showSlides(slideIndex);
+  });
+
+  function plusSlides(n){ showSlides(slideIndex += n); }
+  function currentSlide(n){ showSlides(slideIndex = n); }
+
+  function showSlides(n){
+    const slides = document.getElementsByClassName('mySlides');
+    const dots = document.getElementsByClassName('dot');
+    if (n > slides.length) slideIndex = 1;
+    if (n < 1) slideIndex = slides.length;
+    for (let i=0;i<slides.length;i++){ slides[i].style.display = 'none'; }
+    for (let i=0;i<dots.length;i++){ dots[i].classList.remove('active'); dots[i].setAttribute('aria-selected','false'); }
+    slides[slideIndex-1].style.display = 'flex';
+    if (dots[slideIndex-1]){
+      dots[slideIndex-1].classList.add('active');
+      dots[slideIndex-1].setAttribute('aria-selected','true');
+    }
+  }
+</script>
+
+</body>
+</html>
